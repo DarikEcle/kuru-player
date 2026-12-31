@@ -1,0 +1,360 @@
+Compiled from "AmbientMatroskaExtractor.java"
+final class AmbientMatroskaExtractor$FrameRateTrackOutput extends androidx.media3.extractor.ForwardingTrackOutput {
+  private static final int NAL_UNIT_TYPE_SPS;
+
+  private static final int NAL_UNIT_TYPE_PPS;
+
+  private static final int NAL_UNIT_TYPE_SUBSET_SPS;
+
+  private static final int NAL_UNIT_TYPE_SLICE_EXT;
+
+  private final int id;
+
+  private androidx.media3.common.Format pendingFormat;
+
+  private final byte[] scratch;
+
+  private int scratchLength;
+
+  AmbientMatroskaExtractor$FrameRateTrackOutput(int, androidx.media3.extractor.TrackOutput);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokespecial #1                  // Method androidx/media3/extractor/ForwardingTrackOutput."<init>":(Landroidx/media3/extractor/TrackOutput;)V
+       5: aload_0
+       6: ldc           #7                  // int 8388608
+       8: newarray       byte
+      10: putfield      #8                  // Field scratch:[B
+      13: aload_0
+      14: iload_1
+      15: putfield      #14                 // Field id:I
+      18: return
+
+  public void sampleData(androidx.media3.common.util.ParsableByteArray, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #18                 // Method filterMvcSample:(Landroidx/media3/common/util/ParsableByteArray;I)V
+       6: aload_1
+       7: iload_2
+       8: invokevirtual #22                 // Method androidx/media3/common/util/ParsableByteArray.skipBytes:(I)V
+      11: return
+
+  public int sampleData(androidx.media3.common.DataReader, int, boolean, int) throws java.io.IOException;
+    Code:
+       0: iload_2
+       1: ifgt          14
+       4: aload_0
+       5: aload_1
+       6: iload_2
+       7: iload_3
+       8: iload         4
+      10: invokespecial #28                 // Method androidx/media3/extractor/ForwardingTrackOutput.sampleData:(Landroidx/media3/common/DataReader;IZI)I
+      13: ireturn
+      14: iload_2
+      15: newarray       byte
+      17: astore        5
+      19: aload_1
+      20: aload         5
+      22: iconst_0
+      23: iload_2
+      24: invokeinterface #32,  4           // InterfaceMethod androidx/media3/common/DataReader.read:([BII)I
+      29: istore        6
+      31: iload         6
+      33: iconst_m1
+      34: if_icmpne     39
+      37: iconst_m1
+      38: ireturn
+      39: aload_0
+      40: aload         5
+      42: iconst_0
+      43: iload         6
+      45: invokevirtual #40                 // Method filterMvcSampleBytes:([BII)V
+      48: new           #23                 // class androidx/media3/common/util/ParsableByteArray
+      51: dup
+      52: aload         5
+      54: iload         6
+      56: invokespecial #44                 // Method androidx/media3/common/util/ParsableByteArray."<init>":([BI)V
+      59: astore        7
+      61: aload_0
+      62: aload         7
+      64: iload         6
+      66: invokespecial #47                 // Method androidx/media3/extractor/ForwardingTrackOutput.sampleData:(Landroidx/media3/common/util/ParsableByteArray;I)V
+      69: iload         6
+      71: ireturn
+
+  public void sampleData(androidx.media3.common.util.ParsableByteArray, int, int);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokevirtual #49                 // Method sampleData:(Landroidx/media3/common/util/ParsableByteArray;I)V
+       6: return
+
+  public void sampleMetadata(long, int, int, int, androidx.media3.extractor.TrackOutput$CryptoData);
+    Code:
+       0: aload_0
+       1: lload_1
+       2: iload_3
+       3: iload         4
+       5: iload         5
+       7: aload         6
+       9: invokespecial #50                 // Method androidx/media3/extractor/ForwardingTrackOutput.sampleMetadata:(JIIILandroidx/media3/extractor/TrackOutput$CryptoData;)V
+      12: return
+
+  public void format(androidx.media3.common.Format);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #54                 // Field pendingFormat:Landroidx/media3/common/Format;
+       5: return
+
+  void flushFormat(int);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field pendingFormat:Landroidx/media3/common/Format;
+       4: astore_2
+       5: aload_0
+       6: aconst_null
+       7: putfield      #54                 // Field pendingFormat:Landroidx/media3/common/Format;
+      10: aload_2
+      11: ifnonnull     15
+      14: return
+      15: iload_1
+      16: ifle          100
+      19: aload_2
+      20: getfield      #58                 // Field androidx/media3/common/Format.sampleMimeType:Ljava/lang/String;
+      23: ifnull        100
+      26: aload_2
+      27: getfield      #58                 // Field androidx/media3/common/Format.sampleMimeType:Ljava/lang/String;
+      30: invokestatic  #64                 // Method androidx/media3/common/MimeTypes.isVideo:(Ljava/lang/String;)Z
+      33: ifeq          100
+      36: aload_2
+      37: getfield      #70                 // Field androidx/media3/common/Format.frameRate:F
+      40: ldc           #74                 // float -1.0f
+      42: fcmpl
+      43: ifne          100
+      46: ldc           #75                 // float 1.0E9f
+      48: iload_1
+      49: i2f
+      50: fdiv
+      51: fstore_3
+      52: fload_3
+      53: fconst_0
+      54: fcmpl
+      55: ifle          100
+      58: fload_3
+      59: invokestatic  #76                 // Method java/lang/Float.isNaN:(F)Z
+      62: ifne          100
+      65: fload_3
+      66: invokestatic  #82                 // Method java/lang/Float.isInfinite:(F)Z
+      69: ifne          100
+      72: aload_2
+      73: invokevirtual #85                 // Method androidx/media3/common/Format.buildUpon:()Landroidx/media3/common/Format$Builder;
+      76: fload_3
+      77: invokevirtual #89                 // Method androidx/media3/common/Format$Builder.setFrameRate:(F)Landroidx/media3/common/Format$Builder;
+      80: invokevirtual #95                 // Method androidx/media3/common/Format$Builder.build:()Landroidx/media3/common/Format;
+      83: astore_2
+      84: ldc           #99                 // String KuruPlayer
+      86: aload_0
+      87: getfield      #14                 // Field id:I
+      90: fload_3
+      91: invokedynamic #101,  0            // InvokeDynamic #0:makeConcatWithConstants:(IF)Ljava/lang/String;
+      96: invokestatic  #105                // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      99: pop
+     100: aload_0
+     101: aload_2
+     102: invokespecial #111                // Method androidx/media3/extractor/ForwardingTrackOutput.format:(Landroidx/media3/common/Format;)V
+     105: return
+
+  private void filterMvcSample(androidx.media3.common.util.ParsableByteArray, int);
+    Code:
+       0: aload_1
+       1: invokevirtual #115                // Method androidx/media3/common/util/ParsableByteArray.getData:()[B
+       4: astore_3
+       5: aload_1
+       6: invokevirtual #119                // Method androidx/media3/common/util/ParsableByteArray.getPosition:()I
+       9: istore        4
+      11: aload_0
+      12: aload_3
+      13: iload         4
+      15: iload_2
+      16: invokevirtual #40                 // Method filterMvcSampleBytes:([BII)V
+      19: return
+
+  private void filterMvcSampleBytes(byte[], int, int);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: putfield      #123                // Field scratchLength:I
+       5: iload_2
+       6: iload_3
+       7: iadd
+       8: istore        4
+      10: iload_2
+      11: istore        5
+      13: iconst_0
+      14: istore        6
+      16: iload         5
+      18: iconst_4
+      19: iadd
+      20: iload         4
+      22: if_icmpgt     248
+      25: aload_1
+      26: iload         5
+      28: baload
+      29: sipush        255
+      32: iand
+      33: bipush        24
+      35: ishl
+      36: aload_1
+      37: iload         5
+      39: iconst_1
+      40: iadd
+      41: baload
+      42: sipush        255
+      45: iand
+      46: bipush        16
+      48: ishl
+      49: ior
+      50: aload_1
+      51: iload         5
+      53: iconst_2
+      54: iadd
+      55: baload
+      56: sipush        255
+      59: iand
+      60: bipush        8
+      62: ishl
+      63: ior
+      64: aload_1
+      65: iload         5
+      67: iconst_3
+      68: iadd
+      69: baload
+      70: sipush        255
+      73: iand
+      74: ior
+      75: istore        7
+      77: iinc          5, 4
+      80: iload         7
+      82: ifle          248
+      85: iload         5
+      87: iload         7
+      89: iadd
+      90: iload         4
+      92: if_icmple     98
+      95: goto          248
+      98: aload_1
+      99: iload         5
+     101: baload
+     102: bipush        31
+     104: iand
+     105: istore        8
+     107: iload         8
+     109: bipush        15
+     111: if_icmpeq     121
+     114: iload         8
+     116: bipush        20
+     118: if_icmpne     131
+     121: iload         5
+     123: iload         7
+     125: iadd
+     126: istore        5
+     128: goto          16
+     131: aload_0
+     132: getfield      #123                // Field scratchLength:I
+     135: iconst_4
+     136: iadd
+     137: iload         7
+     139: iadd
+     140: aload_0
+     141: getfield      #8                  // Field scratch:[B
+     144: arraylength
+     145: if_icmple     158
+     148: iload         5
+     150: iload         7
+     152: iadd
+     153: istore        5
+     155: goto          16
+     158: aload_0
+     159: getfield      #8                  // Field scratch:[B
+     162: aload_0
+     163: getfield      #123                // Field scratchLength:I
+     166: iconst_0
+     167: bastore
+     168: aload_0
+     169: getfield      #8                  // Field scratch:[B
+     172: aload_0
+     173: getfield      #123                // Field scratchLength:I
+     176: iconst_1
+     177: iadd
+     178: iconst_0
+     179: bastore
+     180: aload_0
+     181: getfield      #8                  // Field scratch:[B
+     184: aload_0
+     185: getfield      #123                // Field scratchLength:I
+     188: iconst_2
+     189: iadd
+     190: iconst_0
+     191: bastore
+     192: aload_0
+     193: getfield      #8                  // Field scratch:[B
+     196: aload_0
+     197: getfield      #123                // Field scratchLength:I
+     200: iconst_3
+     201: iadd
+     202: iconst_1
+     203: bastore
+     204: aload_1
+     205: iload         5
+     207: aload_0
+     208: getfield      #8                  // Field scratch:[B
+     211: aload_0
+     212: getfield      #123                // Field scratchLength:I
+     215: iconst_4
+     216: iadd
+     217: iload         7
+     219: invokestatic  #126                // Method java/lang/System.arraycopy:(Ljava/lang/Object;ILjava/lang/Object;II)V
+     222: aload_0
+     223: dup
+     224: getfield      #123                // Field scratchLength:I
+     227: iconst_4
+     228: iload         7
+     230: iadd
+     231: iadd
+     232: putfield      #123                // Field scratchLength:I
+     235: iload         5
+     237: iload         7
+     239: iadd
+     240: istore        5
+     242: iinc          6, 1
+     245: goto          16
+     248: iload         6
+     250: ifne          268
+     253: aload_0
+     254: new           #23                 // class androidx/media3/common/util/ParsableByteArray
+     257: dup
+     258: aload_1
+     259: iload_3
+     260: invokespecial #44                 // Method androidx/media3/common/util/ParsableByteArray."<init>":([BI)V
+     263: iload_3
+     264: invokespecial #47                 // Method androidx/media3/extractor/ForwardingTrackOutput.sampleData:(Landroidx/media3/common/util/ParsableByteArray;I)V
+     267: return
+     268: new           #23                 // class androidx/media3/common/util/ParsableByteArray
+     271: dup
+     272: aload_0
+     273: getfield      #8                  // Field scratch:[B
+     276: aload_0
+     277: getfield      #123                // Field scratchLength:I
+     280: invokespecial #44                 // Method androidx/media3/common/util/ParsableByteArray."<init>":([BI)V
+     283: astore        7
+     285: aload_0
+     286: aload         7
+     288: aload_0
+     289: getfield      #123                // Field scratchLength:I
+     292: invokespecial #47                 // Method androidx/media3/extractor/ForwardingTrackOutput.sampleData:(Landroidx/media3/common/util/ParsableByteArray;I)V
+     295: return
+}

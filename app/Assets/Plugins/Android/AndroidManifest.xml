@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:installLocation="auto" xmlns:horizonos="http://schemas.horizonos/sdk">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- SMB shares (SMBJ) + network discovery (NsdManager) -->
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+  <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
+  <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+  <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+  <!-- On-device speech recognition in the on-screen keyboard (Vosk). -->
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+  <!-- The optional vault rewrites media files in place, including files that
+       are not media at all (.a180), which scoped storage hides. The user is
+       asked for "All files access" from the encryption card, never at boot. -->
+  <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+  <application
+      android:label="@string/app_name"
+      android:icon="@mipmap/app_icon"
+      android:roundIcon="@mipmap/app_icon"
+      android:allowBackup="false"
+      android:appCategory="video"
+      android:networkSecurityConfig="@xml/vault_network_security_config"
+      tools:replace="android:networkSecurityConfig,android:appCategory">
+    <activity android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" android:configChanges="locale|fontScale|keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode" android:launchMode="singleTask" android:name="com.unity3d.player.UnityPlayerGameActivity" android:excludeFromRecents="true" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+        <category android:name="com.oculus.intent.category.VR" />
+      </intent-filter>
+      <!-- "Open with" from file managers / MediaStore: local content://
+           and file:// videos, audio and media files with a generic MIME.
+           The old filter had only mimeType video/* and no scheme, which
+           Android matches only for content:/file: in some releases and
+           never for network URLs. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <category android:name="com.oculus.intent.category.VR" />
+        <data android:scheme="content" />
+        <data android:scheme="file" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="application/octet-stream" />
+        <data android:mimeType="application/x-matroska" />
+        <data android:mimeType="application/x-iso9660-image" />
+      </intent-filter>
+      <!-- Network streams: torrent servers (TorrServe / local HTTP stream
+           servers), DLNA/HTTP media portals, browser video links. Torrent
+           clients dispatch ACTION_VIEW with an http(s) URL, often typed as
+           video/mp4 or video/*; without the http/https scheme in the filter
+           the app never appears in their "choose player" list. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <category android:name="com.oculus.intent.category.VR" />
+        <data android:scheme="http" />
+        <data android:scheme="https" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="application/octet-stream" />
+        <data android:mimeType="application/x-matroska" />
+        <data android:mimeType="application/x-iso9660-image" />
+      </intent-filter>
+      <!-- Loopback stream servers that omit a MIME type: still offer this
+           player for http(s)://localhost / 127.0.0.1 URLs, without claiming
+           arbitrary web pages. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <category android:name="com.oculus.intent.category.VR" />
+        <data android:scheme="http" android:host="127.0.0.1" />
+        <data android:scheme="http" android:host="localhost" />
+        <data android:scheme="https" android:host="127.0.0.1" />
+        <data android:scheme="https" android:host="localhost" />
+      </intent-filter>
+      <!-- Share sheet: single video/audio stream sent as EXTRA_STREAM. -->
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="com.oculus.intent.category.VR" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="audio/*" />
+      </intent-filter>
+      <meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
+    </activity>
+    <meta-data android:name="unityplayer.SkipPermissionsDialog" android:value="false" />
+    <meta-data android:name="com.oculus.ossplash.background" android:value="black" />
+    <meta-data android:name="com.oculus.telemetry.project_guid" android:value="4c5bad9d-5a2d-4115-977d-f7623ca5e8d9" />
+    <meta-data android:name="com.oculus.supportedDevices" android:value="quest|quest2|questpro|quest3|quest3s|stanley" tools:replace="android:value" />
+    <!-- Streaming playback for in-place header-obfuscated .a180h files. -->
+    <provider
+        android:name="com.unity3d.player.AmbientVaultProvider"
+        android:authorities="com.kuruplayer.player.vault"
+        android:exported="false"
+        android:grantUriPermissions="true" />
+  </application>
+  <!-- Optional: the player must start in 3DoF / travel mode and with head
+       tracking switched off, so head tracking cannot be a hard requirement.
+       tools:node="replace" overrides the OpenXR Meta Quest feature manifest,
+       which hardcodes required="true" in a lower-priority library. -->
+  <uses-feature android:name="oculus.software.overlay_keyboard" android:required="false" />
+  <uses-feature android:name="android.hardware.vr.headtracking" android:version="1" android:required="false" tools:node="replace" />
+  <!-- Passthrough is a runtime option, not a store requirement. Overrides
+       Unity XR's hardcoded required="true" while keeping XR_FB_passthrough. -->
+  <uses-feature android:name="com.oculus.feature.PASSTHROUGH" android:required="false" tools:node="replace" />
+  <horizonos:uses-horizonos-sdk horizonos:minSdkVersion="60" horizonos:targetSdkVersion="207" />
+</manifest>

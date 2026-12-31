@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UPnP discovery, description fetch (http://192.168.x.x:2869/...)
+     and direct playback of MediaServer http:// URLs are cleartext on the
+     local network, so Android's default cleartext block would hide every
+     server and refuse to open its streams. The app has no embedded web
+     browser and never loads remote web content. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true"></base-config>
+</network-security-config>

@@ -1,0 +1,62 @@
+{
+  "variant": "zipdepth-base-gpu-gcmean-stripconcat-v2",
+  "nativeProfileVariant": "zipdepth-base-gpu-gcmean-nhwc-v1",
+  "nativeProfileNote": "The native variant identifies the unchanged I/O and preprocessing contract; this model-only revision is identified by its SHA-256 and artifact variant. No AAR rebuild is required for this revision.",
+  "asset": "zipdepth_base_gpu_512x288_fp16.tflite",
+  "sha256": "3d189c75a8022072a7a433c9df8d6b4c16b4789e38337e3a016f57e599b25f89",
+  "bytes": 12325156,
+  "sourceRepository": "https://github.com/fabiotosi92/ZipDepth",
+  "sourceCommit": "91f3fd21e131641f51e8d35736d1958350180e3a",
+  "checkpoint": "zipdepth_base.pth",
+  "checkpointSha256": "a55910bb0b99c8c5e641cb9206e810b269690ad94e8a2ef08c827c4679391a65",
+  "license": "MIT",
+  "exportRoute": "official-base-convex-gcmean-stripconcat-nhwc-tflite-fp16",
+  "inputShape": [1, 288, 512, 3],
+  "inputType": "float32",
+  "inputRange": [0, 1],
+  "inputColor": "RGB",
+  "normalizationInsideModel": true,
+  "outputShape": [1, 288, 512],
+  "outputType": "float32",
+  "weightStorage": "float16",
+  "intentionalSemanticChanges": [
+    "Weighted GlobalContext softmax/BMM is replaced by uniform spatial mean, matching the official export approximation. This is NOT equivalent to the original weighted-context PyTorch model."
+  ],
+  "equivalentGpuExecutionChanges": [
+    "Strip attention reductions use rank-one axis tensors [1] and [2].",
+    "Both strip tensors are explicitly expanded with CONCAT before same-shape ADD; no dynamic two-axis spatial broadcast remains in this block.",
+    "All 95 FP16 constant tensors retain the previous artifact's shapes and bytes."
+  ],
+  "previousArtifactSha256": "66d4584997c21a318b7cb04a611ff6f915c21129f71e8d0e4782350446275f5c",
+  "previousArtifactDeviceStatus": "Quest GPU raw comparison failed (Pearson 0.49230025454988957). The strip-concat rewrite is a candidate fix, not yet device-validated.",
+  "preserved": [
+    "Official base learned nine-neighbor convex upsampling",
+    "Replicate borders, four independent nine-channel softmax heads, depth-to-space 2x",
+    "Strip attention sigmoid, cross-scale fusion, grouped convolutions",
+    "PyTorch symmetric stride-2 padding and half-pixel bilinear resizing"
+  ],
+  "forbiddenOperatorsAbsent": ["TRANSPOSE", "BATCH_MATMUL", "CUSTOM"],
+  "hostValidation": {
+    "frames": 12,
+    "inputs": "11 previously prepared video frames plus the byte-identical upright input from the 2026-10-16 Quest diagnostic",
+    "onnxFloat32AndTfliteFloat32AndFloat16Passed": true,
+    "fp16MinimumPearsonVsExplicitPytorchReference": 0.9998547095141719,
+    "explicitStripGraphGatePassed": true,
+    "competitorArtifactsUsedToConstructModel": false
+  },
+  "deviceGpuValidated": false,
+  "deviceGpuTested": true,
+  "deviceValidation": {
+    "localDate": "2026-10-16",
+    "device": "Quest 3S",
+    "backend": "OpenCL",
+    "delegatedNodes": 206,
+    "totalNodes": 206,
+    "pearson": 0.9975791468749766,
+    "rmse": 0.004487050296541927,
+    "rmseOverCpuStd": 0.09433150363961806,
+    "strictGatePassed": false,
+    "scope": "One exact same-input GPU/CPU diagnostic. Recognizable depth contours restored; not proof of final stereo-quality or performance parity with Depthray."
+  },
+  "deviceGpuNote": "Must pass the dev package same-input GPU/CPU raw diagnostic on Quest and PICO. Host CPU equivalence and static GPU compatibility do not establish device correctness or performance."
+}

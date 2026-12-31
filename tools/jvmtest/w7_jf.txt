@@ -1,0 +1,11 @@
+I/KuruPlayer: Matroska frame rate track=1 fps=29.97
+VIDEO FORMAT: codecs=hvc1.2.4.H183.90 mime=video/hevc size=3840x2160 frameRate=29.97 initial=1 init[0]=85B
+  init[0] len=85 : 00 00 00 01 40 01 0c 01 ff ff 22 20 00 00 03 00 90 00 00 03 00 00 03 00 
+endTracks
+  seek -> 1504953061
+seekMap durationUs=30097000 seekable=true
+  seek -> 914
+  sample #0 t=67000 us size=2451495 key=true nals= (total 0)
+    head: 00 00 00 01 4e 01 05 ff ff ff d4 2c a2 de 09 b5 17 47 db bb 55 a4 fe 7f c2 fc 4e 78 32 36 35 20 28 62 75 69 6c 64 20 37 39 29 20 2d 20 31 2e 38 2b 31 39 30 2d 37 35 64 31 63 36 32 64 38 66 30 63 3a 5b 57 69 6e 64 6f 77 73 5d 5b 4d 53 56 43 20 31 37 30 30 5d 5b 36 34 20 62 69 74 5d 20 31 
+read result=-1 iterations=903 seeks=2 elapsed=9329 ms pos=1504953061
+video samples=900 keyFrames=4 nonMonotonic=447 minDeltaUs=33000 maxDeltaUs=201000

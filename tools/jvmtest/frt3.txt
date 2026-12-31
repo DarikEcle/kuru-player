@@ -1,0 +1,8 @@
+Compiled from "AmbientMatroskaExtractor.java"
+final class AmbientMatroskaExtractor$FrameRateTrackOutput extends androidx.media3.extractor.ForwardingTrackOutput {
+  private final int id;
+  private androidx.media3.common.Format pendingFormat;
+  AmbientMatroskaExtractor$FrameRateTrackOutput(int, androidx.media3.extractor.TrackOutput);
+  public void format(androidx.media3.common.Format);
+  void flushFormat(int);
+}

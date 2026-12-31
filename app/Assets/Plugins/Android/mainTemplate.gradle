@@ -1,0 +1,72 @@
+apply plugin: 'com.android.library'
+apply from: '../shared/keepUnitySymbols.gradle'
+apply from: '../shared/common.gradle'
+**APPLY_PLUGINS**
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+**DEPS**
+
+    // Audio sidecar for codecs Unity's Android player cannot decode (AC-3,
+    // E-AC-3 / Dolby Atmos core, TrueHD, DTS). ExoPlayer renders only the
+    // selected audio track; video stays in Unity's VideoPlayer.
+    implementation 'androidx.media3:media3-exoplayer:1.7.1'
+    // Prebuilt FFmpeg audio decoders for arm64-v8a (Jellyfin build, GPLv3).
+    // See docs/THIRD_PARTY_NOTICES.md: bundling this artifact makes the
+    // combined app GPL-3.0; corresponding source must be offered.
+    implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.6.1+1'
+
+    // SMB2/3 shares + discovery (SMBJ, Apache License 2.0)
+    implementation 'com.hierynomus:smbj:0.13.0'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.75'
+
+    // SSH / SFTP (mwiede JSch fork, Revised BSD / ISC). Used by AmbientSsh
+    // for the console, command buttons and the SFTP browser/streamer.
+    implementation 'com.github.mwiede:jsch:2.28.10'
+
+    // UPnP receiver (MediaRenderer + AVTransport). CyberLink, unmodified,
+    // BSD-3-Clause; see docs/THIRD_PARTY_NOTICES.md.
+    implementation 'org.cybergarage.upnp:core:2.2.0'
+    implementation 'org.cybergarage.upnp:std:2.2.0'
+
+    // Offline Russian speech recognition for the on-screen keyboard.
+    // Vosk is Apache-2.0; its JNA dependency (LGPL-2.1-or-later / Apache-2.0)
+    // is pulled transitively. See docs/THIRD_PARTY_NOTICES.md.
+    implementation 'com.alphacephei:vosk-android:0.3.75'
+}
+
+android {
+    namespace "com.unity3d.player"
+    ndkPath "**NDKPATH**"
+    ndkVersion "**NDKVERSION**"
+    compileSdk **APIVERSION**
+    buildToolsVersion "**BUILDTOOLS**"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk **MINSDK**
+        targetSdk **TARGETSDK**
+        ndk {
+            abiFilters **ABIFILTERS**
+            debugSymbolLevel **DEBUGSYMBOLLEVEL**
+        }
+        consumerProguardFiles 'proguard-unity.txt'**USER_PROGUARD**
+**DEFAULT_CONFIG_SETUP**
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    androidResources {
+        noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }**PACKAGING**
+}
+**IL_CPP_BUILD_SETUP**
+**SOURCE_BUILD_SETUP**
+**EXTERNAL_SOURCES**

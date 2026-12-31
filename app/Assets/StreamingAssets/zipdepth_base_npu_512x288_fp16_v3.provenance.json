@@ -1,0 +1,37 @@
+{
+  "variant": "zipdepth-base-npu-fp16-tflite",
+  "asset": "zipdepth_base_npu_512x288_fp16_v3.tflite",
+  "revision": "v3-gpu-compatible",
+  "sha256": "424a766b50514587e91fde0a1b35aa70bd84e5c8ea8ef05bd8e9694b3ed6c343",
+  "bytes": 12776404,
+  "sourceRepository": "https://github.com/fabiotosi92/ZipDepth",
+  "sourceCommit": "91f3fd21e131641f51e8d35736d1958350180e3a",
+  "checkpoint": "zipdepth_base_npu.pth",
+  "checkpointSha256": "627c04fda584133ead4310074884a4a037061b4c01ba86e73e492ea30fab570d",
+  "license": "MIT",
+  "exportRoute": "official zipdepth_base_npu.pth -> scripts/export.py --npu --height 288 --width 512 (ONNX opset 17) -> patch_onnx_gpu.py (StripPooling [1,C,H,1]+[1,C,1,W] broadcast replaced with nearest-neighbour Resize + same-shape Add; FastConvexUpsample 1-alpha scalar-first Sub rewritten as same-shape Add/Mul; 10 grouped group=4 1x1 Conv2D replaced by dense block-diagonal zero-padded Conv2D so the TFLite GPU delegate does not emit its unsupported SPLIT op) -> onnx2tf 1.28.8 (TensorFlow 2.18.1) -> TFLite fp16 weights (float32 I/O) -> min_runtime_version metadata lowered 2.18.1 -> 2.15.0",
+  "inputShape": [
+    1,
+    288,
+    512,
+    3
+  ],
+  "inputType": "float32",
+  "inputNormalization": "inside model (ImageNet mean/std Sub/Div layers are part of the graph)",
+  "outputShape": [
+    1,
+    288,
+    512,
+    1
+  ],
+  "outputType": "float32",
+  "weightStorage": "float16 weights with DEQUANTIZE to float32 in graph",
+  "hostValidation": {
+    "tfliteRuntime215": "patched model loads and invokes under TensorFlow 2.15.1 (same runtime family as the app's 2.15.0)",
+    "fp16VsFp32Correlation": "1.0 on test images",
+    "matchesOriginalNpuFp16Export": "corr 1.0, MAE 0.0 on im0 and example clip frames",
+    "onnxFp16VsPytorchNpuCorrelation": 0.9985
+  },
+  "deviceValidated": false,
+  "notes": "Used only by the experimental fourth 3D mode (Neural NPU) as the GPU fallback when NNAPI is unavailable/rejected/too slow. v2 removed the two unsupported GPU patterns (StripPooling double dynamic broadcast and scalar-first Sub) but still failed GPU/OpenGL with \"No shader implementation for split\" because grouped group=4 Conv2D is lowered by the GPU delegate into an internal SPLIT (the GL backend has no split shader). v3 expands those 10 grouped 1x1 convs into plain dense block-diagonal zero-padded Conv2D (identical output, +0.45 MB fp16 weights, +~12% MACs, no SPLIT). Host output matches the original npu fp16 export bit-for-bit (MAE 0.0). Existing 3D modes 0-2 keep using zipdepth_base_gpu_512x288_fp16.tflite."
+}

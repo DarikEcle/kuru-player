@@ -1,0 +1,62 @@
+Compiled from "AmbientMatroskaExtractor.java"
+final class AmbientMatroskaExtractor$FrameRateMatroskaExtractor extends androidx.media3.extractor.mkv.MatroskaExtractor {
+  private final java.util.Map<java.lang.Integer, java.lang.Integer> defaultDurations;
+
+  AmbientMatroskaExtractor$FrameRateMatroskaExtractor();
+    Code:
+       0: aload_0
+       1: new           #3                  // class androidx/media3/extractor/text/DefaultSubtitleParserFactory
+       4: dup
+       5: invokespecial #5                  // Method androidx/media3/extractor/text/DefaultSubtitleParserFactory."<init>":()V
+       8: invokespecial #9                  // Method androidx/media3/extractor/mkv/MatroskaExtractor."<init>":(Landroidx/media3/extractor/text/SubtitleParser$Factory;)V
+      11: aload_0
+      12: new           #14                 // class java/util/HashMap
+      15: dup
+      16: invokespecial #16                 // Method java/util/HashMap."<init>":()V
+      19: putfield      #17                 // Field defaultDurations:Ljava/util/Map;
+      22: return
+
+  int defaultDurationNs(int);
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field defaultDurations:Ljava/util/Map;
+       4: iload_1
+       5: invokestatic  #23                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       8: invokeinterface #29,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      13: checkcast     #24                 // class java/lang/Integer
+      16: astore_2
+      17: aload_2
+      18: ifnonnull     25
+      21: iconst_0
+      22: goto          29
+      25: aload_2
+      26: invokevirtual #35                 // Method java/lang/Integer.intValue:()I
+      29: ireturn
+
+  protected void endMasterElement(int) throws androidx.media3.common.ParserException;
+    Code:
+       0: iload_1
+       1: sipush        174
+       4: if_icmpne     44
+       7: aload_0
+       8: iload_1
+       9: invokevirtual #39                 // Method getCurrentTrack:(I)Landroidx/media3/extractor/mkv/MatroskaExtractor$Track;
+      12: astore_2
+      13: aload_2
+      14: getfield      #43                 // Field androidx/media3/extractor/mkv/MatroskaExtractor$Track.defaultSampleDurationNs:I
+      17: ifle          44
+      20: aload_0
+      21: getfield      #17                 // Field defaultDurations:Ljava/util/Map;
+      24: aload_2
+      25: getfield      #49                 // Field androidx/media3/extractor/mkv/MatroskaExtractor$Track.number:I
+      28: invokestatic  #23                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      31: aload_2
+      32: getfield      #43                 // Field androidx/media3/extractor/mkv/MatroskaExtractor$Track.defaultSampleDurationNs:I
+      35: invokestatic  #23                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      38: invokeinterface #52,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      43: pop
+      44: aload_0
+      45: iload_1
+      46: invokespecial #56                 // Method androidx/media3/extractor/mkv/MatroskaExtractor.endMasterElement:(I)V
+      49: return
+}

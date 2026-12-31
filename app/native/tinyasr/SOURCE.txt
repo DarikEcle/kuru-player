@@ -1,0 +1,3 @@
+﻿https://github.com/dkaraush/tinyasr commit 39021c5372df3d311c9968583c60331e03ab097b
+Built for aarch64-linux-android with: cargo build --release --features c-api --target aarch64-linux-android
+License: GPL-3.0-or-later

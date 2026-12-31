@@ -1,0 +1,53 @@
+# Unity generated folders
+app/[Ll]ibrary/
+app/[Tt]emp/
+app/[Oo]bj/
+app/[Ll]ogs/
+app/[Uu]ser[Ss]ettings/
+app/[Bb]uild/
+app/[Bb]uilds/
+app/.utmp/
+app/[Mm]emoryCaptures/
+app/[Rr]ecordings/
+app/Assets/AssetStoreTools*
+app/*.csproj
+app/*.sln
+app/*.user
+app/*.pidb
+app/*.booproj
+app/*.svd
+app/*.pdb
+app/*.mdb
+app/*.opendb
+app/*.VC.db
+
+# Local builds and logs
+logs/
+backup-*/
+dist/*.apk
+dist/HANDOFF-*.md
+app/Builds/
+*.log
+
+# Local tooling and build output (not part of the repository)
+tools/zipdepth_npu/.venv*/
+tools/zipdepth_npu/.uvcache/
+tools/zipdepth_npu/src/
+tools/zipdepth_npu/work/
+tools/zipdepth_npu/out/
+tools/zipdepth_npu/out/onnx2tf_npu/
+tools/zipdepth_npu/out/*.onnx
+tools/zipdepth_npu/out/*.tflite
+tools/zipdepth_npu/out/*.npy
+tools/zipdepth_npu/out/javac/
+tools/jvmtest/out/
+third_party/altc264/target/
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*.tmp
+.vs/
+.idea/

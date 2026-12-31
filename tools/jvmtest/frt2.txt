@@ -1,0 +1,81 @@
+Compiled from "AmbientMatroskaExtractor.java"
+final class AmbientMatroskaExtractor$FrameRateTrackOutput extends androidx.media3.extractor.ForwardingTrackOutput {
+  private final int id;
+
+  private androidx.media3.common.Format pendingFormat;
+
+  AmbientMatroskaExtractor$FrameRateTrackOutput(int, androidx.media3.extractor.TrackOutput);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokespecial #1                  // Method androidx/media3/extractor/ForwardingTrackOutput."<init>":(Landroidx/media3/extractor/TrackOutput;)V
+       5: aload_0
+       6: iload_1
+       7: putfield      #7                  // Field id:I
+      10: return
+
+  public void format(androidx.media3.common.Format);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #13                 // Field pendingFormat:Landroidx/media3/common/Format;
+       5: return
+
+  void flushFormat(int);
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field pendingFormat:Landroidx/media3/common/Format;
+       4: astore_2
+       5: aload_0
+       6: aconst_null
+       7: putfield      #13                 // Field pendingFormat:Landroidx/media3/common/Format;
+      10: aload_2
+      11: ifnonnull     15
+      14: return
+      15: iload_1
+      16: ifle          100
+      19: aload_2
+      20: getfield      #17                 // Field androidx/media3/common/Format.sampleMimeType:Ljava/lang/String;
+      23: ifnull        100
+      26: aload_2
+      27: getfield      #17                 // Field androidx/media3/common/Format.sampleMimeType:Ljava/lang/String;
+      30: invokestatic  #23                 // Method androidx/media3/common/MimeTypes.isVideo:(Ljava/lang/String;)Z
+      33: ifeq          100
+      36: aload_2
+      37: getfield      #29                 // Field androidx/media3/common/Format.frameRate:F
+      40: ldc           #33                 // float -1.0f
+      42: fcmpl
+      43: ifne          100
+      46: ldc           #34                 // float 1.0E9f
+      48: iload_1
+      49: i2f
+      50: fdiv
+      51: fstore_3
+      52: fload_3
+      53: fconst_0
+      54: fcmpl
+      55: ifle          100
+      58: fload_3
+      59: invokestatic  #35                 // Method java/lang/Float.isNaN:(F)Z
+      62: ifne          100
+      65: fload_3
+      66: invokestatic  #41                 // Method java/lang/Float.isInfinite:(F)Z
+      69: ifne          100
+      72: aload_2
+      73: invokevirtual #44                 // Method androidx/media3/common/Format.buildUpon:()Landroidx/media3/common/Format$Builder;
+      76: fload_3
+      77: invokevirtual #48                 // Method androidx/media3/common/Format$Builder.setFrameRate:(F)Landroidx/media3/common/Format$Builder;
+      80: invokevirtual #54                 // Method androidx/media3/common/Format$Builder.build:()Landroidx/media3/common/Format;
+      83: astore_2
+      84: ldc           #58                 // String KuruPlayer
+      86: aload_0
+      87: getfield      #7                  // Field id:I
+      90: fload_3
+      91: invokedynamic #60,  0             // InvokeDynamic #0:makeConcatWithConstants:(IF)Ljava/lang/String;
+      96: invokestatic  #64                 // Method android/util/Log.i:(Ljava/lang/String;Ljava/lang/String;)I
+      99: pop
+     100: aload_0
+     101: aload_2
+     102: invokespecial #70                 // Method androidx/media3/extractor/ForwardingTrackOutput.format:(Landroidx/media3/common/Format;)V
+     105: return
+}

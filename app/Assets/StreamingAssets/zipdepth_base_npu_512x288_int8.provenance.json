@@ -1,0 +1,26 @@
+{
+  "variant": "zipdepth-base-npu-int8-tflite",
+  "asset": "zipdepth_base_npu_512x288_int8.tflite",
+  "sha256": "d3a24bd0a2853875a1b2e3f10c3d846c71f6dfb83c339c1acb7fdab0ed1e1e23",
+  "bytes": 6334544,
+  "sourceRepository": "https://github.com/fabiotosi92/ZipDepth",
+  "sourceCommit": "91f3fd21e131641f51e8d35736d1958350180e3a",
+  "checkpoint": "zipdepth_base_npu.pth",
+  "checkpointSha256": "627c04fda584133ead4310074884a4a037061b4c01ba86e73e492ea30fab570d",
+  "license": "MIT",
+  "exportRoute": "official zipdepth_base_npu.pth -> scripts/export.py --npu --height 288 --width 512 (ONNX opset 17) -> onnx2tf 1.28.8 (TensorFlow 2.18.1) -> TFLite full INT8 quantization (88 calibration frames: example clip + repo images + synthetic fallbacks) -> min_runtime_version metadata lowered 2.18.1 -> 2.15.0",
+  "inputShape": [1, 288, 512, 3],
+  "inputType": "int8",
+  "inputNormalization": "inside model (ImageNet mean/std Sub/Div layers are part of the graph)",
+  "outputShape": [1, 288, 512, 1],
+  "outputType": "int8",
+  "weightStorage": "int8 (full integer quantization, int8 activations)",
+  "hostValidation": {
+    "tfliteRuntime215": "patched model loads and invokes under TensorFlow 2.15.1 (same runtime family as the app's 2.15.0)",
+    "fp16VsFp32Correlation": "1.0 on test images (fp16 export)",
+    "int8VsFp32Correlation": "0.87 (im0.jpg), 0.92-0.96 (example clip frames); mean abs error 0.008-0.017 against depth range ~0.11",
+    "onnxFp16VsPytorchNpuCorrelation": 0.9985
+  },
+  "deviceValidated": false,
+  "notes": "Used only by the experimental fourth 3D mode (Neural NPU). The proven GPU fp16 model remains the fallback in AmbientZipDepthBridge when NNAPI rejects/fails/is too slow. Export tooling and intermediate ONNX/fp16/fp32 files are kept in tools/zipdepth_npu/out/."
+}
