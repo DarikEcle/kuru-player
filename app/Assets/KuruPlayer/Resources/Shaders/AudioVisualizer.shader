@@ -702,9 +702,17 @@ Shader "KuruPlayer/AudioVisualizer"
                 col = 1.0 - exp(-max(col, 0.0) * (1.42 + 0.38 * kick));
                 col *= 1.0 + 0.34 * kick;
 
+                // Hue Auto: visible music-driven drift around the base hue.
+                // Spectral balance, kicks and two faster LFOs move it
+                // continuously; the old formula stayed within ~0.03 hue and
+                // took almost a minute per cycle, so it looked disabled.
                 float autoShift = _HueAuto * react *
-                    (0.16 * (_Centroid - 0.5) + 0.12 * (_High - _Bass) + 0.08 * sin(t * 0.13)) *
-                    (0.40 + 0.60 * energy);
+                    (0.28 * (_Centroid - 0.5) +
+                     0.24 * (_High - _Bass) +
+                     0.12 * (_Kick - 0.20) +
+                     0.13 * sin(t * 0.43) +
+                     0.06 * sin(t * 1.05 + 1.7)) *
+                    (0.45 + 0.55 * energy);
                 col = max(HueShift(col, (_Hue - 0.5) + autoShift), 0.0);
                 float gradeLum = dot(col, float3(0.2126, 0.7152, 0.0722));
                 col = lerp(float3(gradeLum, gradeLum, gradeLum), col, 1.18 + 0.05 * energy + 0.06 * kick);
