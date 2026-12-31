@@ -1,0 +1,97 @@
+name: Bug report
+description: Report a problem with Kürü on your headset
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Kürü! Please fill in as much as you can. If possible, attach `adb logcat` lines containing `[KuruPlayer]`.
+  - type: input
+    id: app-version
+    attributes:
+      label: Kürü version
+      description: Shown in About (for example, v0.1.0-beta.1).
+      placeholder: v0.1.0-beta.1
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Headset
+      options:
+        - Quest 3
+        - Quest 3S
+        - Other (describe below)
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Headset software / firmware
+      placeholder: e.g. Horizon OS v81
+  - type: dropdown
+    id: source
+    attributes:
+      label: Video source
+      options:
+        - Local file / USB
+        - SMB
+        - NFS
+        - SFTP / SSH
+        - WebDAV
+        - UPnP / DLNA
+        - Media server (Plex / Jellyfin / Emby)
+        - Direct URL
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: media
+    attributes:
+      label: Video format / resolution
+      description: Container, codecs, resolution and stereo layout if relevant.
+      placeholder: e.g. MKV, H.264 + AC-3, 1920x1080, 3D SBS
+  - type: textarea
+    id: settings
+    attributes:
+      label: Relevant settings
+      description: 3D mode (Neural / Motion / Hybrid / Neural NPU), render scale / FFR 2x, filters, flashlight and flash depth, visualizer shape, ambient, etc.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include errors, FPS/load numbers or a screenshot if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: Paste `adb logcat -s Unity` output filtered by `KuruPlayer`. Remove personal data, local paths and credentials first.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I am using the latest release (v0.1.0-beta.1 or newer).
+          required: true
+        - label: I removed personal data, file paths and credentials from logs.
+          required: true
