@@ -6,8 +6,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, 'app', 'Library', 'Bee', 'Android', 'Prj', 'IL2CPP', 'Gradle', 'unityLibrary', 'libs', 'media3-classes')
-GUAVA = r'C:\Users\Set-D\.gradle\caches\modules-2\files-2.1\com.google.guava\guava\33.3.1-android\36162b3b4e9df67dae90db62a2c54616ca42c1bd\guava-33.3.1-android.jar'
-FA = r'C:\Users\Set-D\.gradle\caches\modules-2\files-2.1\com.google.guava\failureaccess\1.0.2\c4a06a64e650562f30b7bf9aaec1bfed43aca12b\failureaccess-1.0.2.jar'
+GRADLE_HOME = os.environ.get('GRADLE_USER_HOME', os.path.join(os.path.expanduser('~'), '.gradle'))
+GUAVA = os.path.join(GRADLE_HOME, 'caches', 'modules-2', 'files-2.1', 'com.google.guava', 'guava', '33.3.1-android', '36162b3b4e9df67dae90db62a2c54616ca42c1bd', 'guava-33.3.1-android.jar')
+FA = os.path.join(GRADLE_HOME, 'caches', 'modules-2', 'files-2.1', 'com.google.guava', 'failureaccess', '1.0.2', 'c4a06a64e650562f30b7bf9aaec1bfed43aca12b', 'failureaccess-1.0.2.jar')
 ANDJAR = r'C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Data\PlaybackEngines\AndroidPlayer\SDK\platforms\android-36\android.jar'
 cp = ';'.join([
     os.path.join(LIB, f) for f in [

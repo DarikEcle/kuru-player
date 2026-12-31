@@ -43,6 +43,10 @@ tools/zipdepth_npu/out/javac/
 tools/jvmtest/out/
 third_party/altc264/target/
 
+# Unity-generated test/input artifacts
+app/Assets/Resources/PerformanceTestRun*.json*
+app/Assets/StreamingAssets/RuntimeActionBindings.json*
+
 # OS / editor
 Thumbs.db
 Desktop.ini

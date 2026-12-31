@@ -8,14 +8,14 @@
 
 param(
     [string]$Video = '/storage/emulated/0/Movies/altj.mp4',
-    [string]$Apk = 'D:\randmproj\opencode\quest-vr-player\dist\KuruPlayer-build65.apk',
+    [string]$Apk = (Join-Path $PSScriptRoot '..\dist\KuruPlayer.apk'),
     [int]$Quality = 1,
     [int]$Seconds = 32
 )
 
 $ErrorActionPreference = 'Stop'
-$adb = 'C:\Users\Set-D\AppData\Local\Microsoft\WinGet\Packages\Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe\platform-tools\adb.exe'
-$root = 'D:\randmproj\opencode\quest-vr-player\logs'
+$adb = 'adb'
+$root = Join-Path $PSScriptRoot '..\logs'
 New-Item -ItemType Directory -Path $root -Force | Out-Null
 $activity = 'com.kuruplayer.player/com.unity3d.player.UnityPlayerGameActivity'
 

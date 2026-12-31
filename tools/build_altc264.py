@@ -1,13 +1,13 @@
-import os, sys, subprocess, shutil, time
+import os, sys, subprocess, shutil, time, tempfile
 sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
 
-ROOT = r'D:\randmproj\opencode\quest-vr-player'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 REPO = os.path.join(ROOT, 'third_party', 'altc264')
 OUT = os.path.join(ROOT, 'app', 'Assets', 'Plugins', 'Android', 'arm64-v8a')
-CARGO_HOME = os.environ.get('KURU_CARGO_HOME', r'D:\progs\rust\cargo')
-RUSTUP_HOME = os.environ.get('KURU_RUSTUP_HOME', r'D:\progs\rust\rustup')
+CARGO_HOME = os.environ.get('KURU_CARGO_HOME', os.path.join(os.path.expanduser('~'), '.cargo'))
+RUSTUP_HOME = os.environ.get('KURU_RUSTUP_HOME', os.path.join(os.path.expanduser('~'), '.rustup'))
 NDK = os.environ.get('ANDROID_NDK_HOME', r'C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Data\PlaybackEngines\AndroidPlayer\NDK')
-TMP = r'C:\Users\Set-D\AppData\Local\Temp\opencode\altc264_jni'
+TMP = os.path.join(tempfile.gettempdir(), 'kuru_altc264_jni')
 CARGO = os.path.join(CARGO_HOME, 'bin', 'cargo.exe')
 STRIP = os.path.join(NDK, 'toolchains', 'llvm', 'prebuilt', 'windows-x86_64', 'bin', 'llvm-strip.exe')
 READELF = os.path.join(NDK, 'toolchains', 'llvm', 'prebuilt', 'windows-x86_64', 'bin', 'llvm-readelf.exe')

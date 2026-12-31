@@ -19,7 +19,7 @@ namespace KuruPlayer
 
 
         /// <summary>
-        /// Audio visualizer window: mode (7 Castaneda-inspired scenes plus
+        /// Audio visualizer window: mode (7 meditative scenes plus
         /// Sound Wave, and Off),
         /// frame shape (square / circle / 180 sphere), colour scheme, music
         /// reactivity and the "In video" switch that hides the picture while

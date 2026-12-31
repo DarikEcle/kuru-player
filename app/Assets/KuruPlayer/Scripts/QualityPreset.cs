@@ -71,7 +71,7 @@ namespace KuruPlayer
 
     /// <summary>
     /// Procedural music-reactive visualizer ("Path of the Warrior"): seven
-    /// meditative scenes inspired by Castaneda's books plus Sound Wave, and
+    /// meditative procedural scenes plus Sound Wave, and
     /// Off. Used for audio tracks and, optionally, instead of the video picture.
     /// </summary>
     public enum AudioVisualMode

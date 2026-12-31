@@ -4,7 +4,7 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
 
-ROOT = r'D:\randmproj\opencode\quest-vr-player'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 NDK = os.environ.get(
     'ANDROID_NDK_HOME',
     r'C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Data\PlaybackEngines\AndroidPlayer\NDK')

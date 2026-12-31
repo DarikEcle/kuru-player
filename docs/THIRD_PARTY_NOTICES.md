@@ -61,11 +61,39 @@ Apache-2.0 Media3 FFmpeg extension (or Android `MediaCodec` only) — see
 depends on which components are compiled in; Jellyfin's published artifact is
 GPL-3.0, which is what this project uses.
 
+## Unity engine and packages
+
+Unity 6 (Unity 6000.6.6f1), Unity Universal Render Pipeline 17.6.0,
+TextMeshPro, Unity XR / OpenXR 1.18.0, Unity XR Meta OpenXR 2.6.1, Unity
+Sentis 2.1.3, Input System 1.20.0, uGUI 2.6.0 and related Unity packages are
+copyright Unity Technologies / Unity Technologies ApS. They are licensed
+under the Unity Companion License
+(<https://unity3d.com/legal/licenses/unity_companion_license>) or the Unity
+Package Distribution License
+(<https://unity3d.com/legal/licenses/Unity_Package_Distribution_License>)
+as stated in each package's `LICENSE.md`. Bundled notice:
+`ThirdParty/Unity-Companion-LICENSE.txt`.
+
+## Meta XR SDK 207.0.1 (OVRPlugin, OVR Metrics Tool SDK, fixed foveated rendering)
+
+`com.meta.xr.sdk.all` 207.0.1 and its modules (core, audio, interaction,
+platform, voice, haptics, MR Utility Kit), copyright Meta Platforms, Inc.
+and affiliates / Meta Platform Technologies, LLC, are licensed under the
+Oculus SDK License Agreement / Meta Platform Technologies SDK License
+Agreement (<https://developers.meta.com/horizon/licenses/oculussdk/>).
+Bundled native components include `libOVRPlugin.so`, `libOVRMetricsTool.so`
+(OVR Metrics Tool SDK — GPU frame timing and load readout in the HUD and
+load guard), `libMetaXRAudioUnity.so`, `libInteractionSdk.so`,
+`libmrutilitykitshared.so`, `libovrplatformloader.so` and related libraries.
+Fixed foveated rendering (`OVRManager.foveatedRenderingLevel`, OpenXR
+`XR_FB_foveation`, `XR_FB_foveation_configuration`,
+`XR_FB_foveation_vulkan`) is provided through the Meta XR SDK together with
+Unity OpenXR / Meta OpenXR runtime extensions. Bundled notice:
+`ThirdParty/Meta-XR-SDK-LICENSE.txt`.
+
 ## Other bundled libraries
 
-Unity 6 (commercial/Unity Personal terms, see Unity license), Unity Universal
-Render Pipeline, Unity TextMeshPro, Unity XR / OpenXR + Meta OpenXR, Meta XR
-SDK, TensorFlow Lite (Apache-2.0) with `zipdepth_base_gpu_512x288_fp16`,
+TensorFlow Lite (Apache-2.0) with `zipdepth_base_gpu_512x288_fp16`,
 `zipdepth_base_npu_512x288_int8` and `zipdepth_base_npu_512x288_fp16_v3`
 (MIT, ZipDepth by Fabio Tosi; see the models' `provenance.json` in the APK),
 `depth_anything_v2_small` (Apache-2.0, Depth Anything V2, when that backend

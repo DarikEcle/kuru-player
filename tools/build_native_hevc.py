@@ -1,16 +1,17 @@
 import os
 import subprocess
 import sys
+import tempfile
 
 sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
 
-ROOT = r'D:\randmproj\opencode\quest-vr-player'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 NDK = os.environ.get(
     'ANDROID_NDK_HOME',
     r'C:\Program Files\Unity\Hub\Editor\6000.6.6f1\Editor\Data\PlaybackEngines\AndroidPlayer\NDK')
 FFMPEG = os.environ.get(
     'KURU_FFMPEG_MASTER_SRC',
-    os.path.join(os.environ.get('TEMP', r'C:\Users\Set-D\AppData\Local\Temp'), 'opencode', 'ffmpeg-master'))
+    os.path.join(os.environ.get('TEMP', tempfile.gettempdir()), 'kuru_ffmpeg_master'))
 CC = os.path.join(NDK, 'toolchains', 'llvm', 'prebuilt', 'windows-x86_64', 'bin',
                   'aarch64-linux-android32-clang++.cmd')
 OUT = os.path.join(ROOT, 'app', 'Assets', 'Plugins', 'Android', 'arm64-v8a', 'libambient_hevc.so')

@@ -1,4 +1,8 @@
-data = open(r'D:\randmproj\opencode\video\3D-full-MVC.mkv', 'rb').read(0x4000)
+import os
+import sys
+
+path = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('KURU_MVC_SAMPLE', 'sample-mvc.mkv')
+data = open(path, 'rb').read(0x4000)
 i = data.find(b'\x63\xa2')
 b = data[i + 2]
 l = 0
