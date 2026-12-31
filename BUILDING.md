@@ -61,10 +61,35 @@ upstream versions, commits and licences are listed in
 bundled component, update `THIRD_PARTY_NOTICES.md`, the texts in
 `app/Assets/StreamingAssets/ThirdParty/` and the in-app About → Licences pages.
 
+## Signing release APKs
+
+Unity signs local builds with the machine's debug key. Official releases are
+re-signed after the build with a private release keystore that is kept outside
+the repository and is never committed. Back up the keystore and its passwords:
+losing them prevents future APKs from updating installed copies.
+
+```powershell
+$env:KURU_KEYSTORE = 'D:\keys\kuru-release.keystore'
+$env:KURU_KEYSTORE_PASS = '...'
+$env:KURU_KEY_PASS = '...'   # optional, defaults to the keystore password
+$env:KURU_KEY_ALIAS = 'kuru' # optional
+powershell -ExecutionPolicy Bypass -File tools\sign_release.ps1 `
+  -Apk app\Builds\Kuru-v0.1.0-beta.1.apk
+apksigner verify --print-certs app\Builds\Kuru-v0.1.0-beta.1.apk
+```
+
+`sign_release.ps1` needs `apksigner` from the Android SDK build-tools in
+`PATH` (or in the `APKSIGNER` environment variable). It replaces the debug
+signature with the release key (APK Signature Scheme v2/v3) and verifies the
+result. Never distribute a debug-signed APK, and never commit the keystore or
+its passwords.
+
 ## Before releasing
 
 - Set `bundleVersion` in `app/ProjectSettings/ProjectSettings.asset` to the
   release version (`0.1.0-beta.2`, …) and increase `AndroidBundleVersionCode`.
+- Re-sign the APK with the release keystore (see above) and publish its
+  SHA-256 checksum next to the APK.
 - Update `BuildTag` in `app/Assets/KuruPlayer/Scripts/AppUI.cs` to the same
   public version (`v0.1.0-beta.1`, …); it is shown in About.
 - Because the APK bundles GPL-3.0 components, publish the corresponding source
