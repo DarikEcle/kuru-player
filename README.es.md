@@ -6,9 +6,9 @@
 
 **Kürü** es un reproductor multimedia VR independiente para Quest 3 / 3S. Reproduce vídeo normal, 180° y 360°, convierte películas 2D en 3D estereoscópico en tiempo real en el visor y añade audio espacial, iluminación ambiental y un gestor de archivos integrado para almacenamiento local, recursos de red y servidores multimedia. Requiere ARM64 y Android 12 o superior.
 
-Sin anuncios, cuentas ni telemetría. Kürü es de código abierto bajo **GPL-3.0**. Descarga el APK más reciente en [Releases](../../releases).
+Sin anuncios, cuentas ni telemetría. Kürü es de código abierto bajo **GPL-3.0**. Descarga el APK más reciente en [Releases](https://github.com/DarikEcle/kuru-player/releases).
 
-**Beta.** El proyecto está listo, pero algunas funciones aún necesitan pruebas adicionales, por lo que Kürü se encuentra actualmente en fase **beta**. Si encuentras errores o tienes propuestas para mejorar el reproductor, deja tus comentarios en [Issues](../../issues).
+**Beta.** El proyecto está listo, pero algunas funciones aún necesitan pruebas adicionales, por lo que Kürü se encuentra actualmente en fase **beta**. Si encuentras errores o tienes propuestas para mejorar el reproductor, deja tus comentarios en [Issues](https://github.com/DarikEcle/kuru-player/issues).
 
 ## Características
 
