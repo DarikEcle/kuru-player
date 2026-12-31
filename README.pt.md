@@ -1,10 +1,10 @@
 # Kürü
 
-**Player de mídia VR de código aberto para Meta Quest.**
+**Player de mídia VR de código aberto para Quest 3 / 3S.**
 
 [English](README.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
-**Kürü** é um player de mídia VR independente para Meta Quest. Reproduz vídeos comuns, 180° e 360°, converte filmes 2D em 3D estereoscópico em tempo real no headset e adiciona áudio espacial, iluminação ambiente e um gerenciador de arquivos integrado para armazenamento local, compartilhamentos de rede e servidores de mídia. Funciona em Meta Quest 3 / 3S (ARM64, Android 12 ou superior).
+**Kürü** é um player de mídia VR independente para Quest 3 / 3S. Reproduz vídeos comuns, 180° e 360°, converte filmes 2D em 3D estereoscópico em tempo real no headset e adiciona áudio espacial, iluminação ambiente e um gerenciador de arquivos integrado para armazenamento local, compartilhamentos de rede e servidores de mídia. Requer ARM64 e Android 12 ou superior.
 
 Sem anúncios, contas ou telemetria. Kürü é de código aberto sob **GPL-3.0**. Baixe o APK mais recente em [Releases](../../releases).
 
@@ -18,7 +18,7 @@ Sem anúncios, contas ou telemetria. Kürü é de código aberto sob **GPL-3.0**
 - **Visualizador de música** — oito cenas procedurais infinitas (incluindo Sound Wave) em formato de quadrado, círculo ou esfera 180°, com brilho pelo bumbo e contraste inverso.
 - **Legendas** — embutidas e externas SRT/VTT/ASS/SSA, PGS/VobSub, legendas automáticas no dispositivo, legendas ao vivo e tradução offline.
 - **Fontes e gerenciador de arquivos** — armazenamento local e USB, SMB 2/3, NFS, SFTP/SSH com console SSH integrado e botões personalizados para controlar dispositivos (por exemplo, ligar, desligar ou reiniciar um aparelho), WebDAV, navegador e renderizador UPnP/DLNA, servidores de mídia e URLs diretas; copiar, mover, renomear, excluir, miniaturas e paginação.
-- **Extras** — cofre criptografado, visualizador/editor de texto, teclado na tela com entrada de voz, passthrough ambiente e 7 idiomas de interface.
+- **Extras** — cofre criptografado, visualizador/editor de texto, teclado na tela com entrada de voz, passthrough ambiente.
 
 ## Compilar a partir do código-fonte
 
@@ -28,4 +28,4 @@ O projeto Unity está em [`app/`](app). É compilado com Unity 6000.6.6f1 (Andro
 
 Kürü é distribuído sob a **GNU GPL v3.0** — veja [`LICENSE`](LICENSE). O APK inclui componentes GPL-3.0 (decodificador FFmpeg do Jellyfin Media3, NextLib media3ext, build FFmpeg HEVC e TinyASR), portanto o aplicativo distribuído é uma obra combinada sob GPL-3.0. Avisos de direitos autorais, textos das licenças e links para o código-fonte estão em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-Meta Quest, Unity, Android, Dolby, DTS, Blu-ray Disc, DLNA, Plex, Jellyfin, Emby e outros nomes são marcas registradas de seus respectivos proprietários. Kürü não é afiliado nem endossado por nenhum deles. Tecnologias de codecs de vídeo e áudio podem estar protegidas por patentes. A licença GPL-3.0 concede o direito de usar, estudar, modificar e redistribuir o código do Kürü, mas não concede direitos de patente sobre essas tecnologias nem substitui aconselhamento jurídico.
+Quest, Unity, Android, Dolby, DTS, Blu-ray Disc, DLNA, Plex, Jellyfin, Emby e outros nomes são marcas registradas de seus respectivos proprietários. Kürü não é afiliado nem endossado por nenhum deles. Tecnologias de codecs de vídeo e áudio podem estar protegidas por patentes. A licença GPL-3.0 concede o direito de usar, estudar, modificar e redistribuir o código do Kürü, mas não concede direitos de patente sobre essas tecnologias nem substitui aconselhamento jurídico.

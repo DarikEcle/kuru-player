@@ -1,10 +1,10 @@
 # Kürü
 
-**Open-source VR media player for Meta Quest.**
+**Open-source VR media player for Quest 3 / 3S.**
 
 [Русский](README.ru.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português](README.pt.md)
 
-Kürü is a standalone VR media player for Meta Quest. It plays flat, 180° and 360° video, converts ordinary 2D films to stereoscopic 3D in real time on the headset, and adds spatial audio, ambient lighting and a built-in file manager for local storage, LAN shares and media servers. Runs on Meta Quest 3 / 3S (ARM64, Android 12+).
+Kürü is a standalone VR media player for Quest 3 / 3S. It plays flat, 180° and 360° video, converts ordinary 2D films to stereoscopic 3D in real time on the headset, and adds spatial audio, ambient lighting and a built-in file manager for local storage, LAN shares and media servers. Requires ARM64 and Android 12+.
 
 No ads, no accounts, no telemetry. Kürü is open source under **GPL-3.0**. Download the latest APK from [Releases](../../releases).
 
@@ -32,7 +32,7 @@ No ads, no accounts, no telemetry. Kürü is open source under **GPL-3.0**. Down
 - **Music visualizer** — eight endless procedural scenes (including Sound Wave) with square, circle or 180° sphere shapes, with kick-driven brightness and inverse contrast.
 - **Subtitles** — embedded and sidecar SRT/VTT/ASS/SSA, PGS/VobSub, on-device auto-subtitles, live captions and offline translation.
 - **Sources and file manager** — local storage and USB, SMB 2/3, NFS, SFTP/SSH with a built-in SSH console and custom device-control buttons (for example, to turn a device on or off, reboot or lock it), WebDAV, UPnP/DLNA browser and renderer, media servers, direct URLs; copy, move, rename, delete, thumbnails and paging.
-- **Extras** — encrypted vault, text viewer/editor, on-screen keyboard with voice input, ambient passthrough, 7 UI languages (English, Русский, 日本語, Español, Français, Italiano, Português).
+- **Extras** — encrypted vault, text viewer/editor, on-screen keyboard with voice input, ambient passthrough.
 
 ## Build from source
 
@@ -42,4 +42,4 @@ The Unity project is in [`app/`](app). It is built with Unity 6000.6.6f1 (Androi
 
 Kürü is distributed under the **GNU General Public License v3.0** — see [`LICENSE`](LICENSE). The APK bundles GPL-3.0 components (Jellyfin Media3 FFmpeg decoder, NextLib media3ext, an FFmpeg HEVC build and TinyASR), so the distributed application is a combined work under GPL-3.0. Copyright notices, licence texts and source links are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-Meta Quest, Unity, Android, Dolby, DTS, Blu-ray Disc, DLNA, Plex, Jellyfin, Emby and other names are trademarks of their respective owners. Kürü is not affiliated with or endorsed by any of them. Video and audio codecs may be covered by patents. The GPL-3.0 licence gives you the right to use, study, modify and redistribute the Kürü code, but it grants no patent rights to those codec technologies and is not a substitute for legal advice.
+Quest, Unity, Android, Dolby, DTS, Blu-ray Disc, DLNA, Plex, Jellyfin, Emby and other names are trademarks of their respective owners. Kürü is not affiliated with or endorsed by any of them. Video and audio codecs may be covered by patents. The GPL-3.0 licence gives you the right to use, study, modify and redistribute the Kürü code, but it grants no patent rights to those codec technologies and is not a substitute for legal advice.
