@@ -10,6 +10,20 @@ No ads, no accounts, no telemetry. Kürü is open source under **GPL-3.0**. Down
 
 **Beta.** The project is ready, but some features still need additional testing, so Kürü is currently in **beta**. If you encounter bugs or have ideas for improving the player, please leave your feedback in [Issues](../../issues).
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/player-ui-visualizer.jpg" alt="Kürü player UI with ambient music visualizer" width="100%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/voice-text-editor.jpg" alt="Text editor with on-screen keyboard and voice input" width="49%">
+  <img src="docs/screenshots/filters-visuals-directory.jpg" alt="Visuals, Filters and Directory panels" width="49%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/render-scale-subtitles-translation.jpg" alt="Render scale, tracks, auto-subtitles and offline translation" width="49%">
+  <img src="docs/screenshots/ssh-sftp-mods-2d3d.jpg" alt="SSH/SFTP, mods and real-time 2D→3D tweaks" width="49%">
+</p>
+
 ## Features
 
 - **VR and 3D video** — native 180°/360° SBS/OU, MV-HEVC and HEVC alpha-layer video, H.264 MVC (3D Blu-ray ISO/SSIF/MKV), flat SBS/OU; hardware decoding with software fallbacks (AV1/dav1d, VC-1).
